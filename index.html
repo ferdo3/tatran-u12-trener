@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Tréner U12</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
-<link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png?v=1">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Tréner U12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -70,7 +70,7 @@
   // Token-passthrough + zapamätanie. Token sa NIKDY neukladá v repe — len v URL
   // tohto launchera a v localStorage zariadenia (per-tréner, na origine launchera).
   var BASE = "https://script.google.com/macros/s/AKfycbzA5HHxQhLuBfhLqTchelpQuxr9vxmHAtdkf-GbJonzOGJsXVSO9hBhUU9ZAPsdzI-h/exec?view=trener";
-  var LS_KEY = "u11_trener_token";
+  var LS_KEY = "u12_trener_token";
   function getTokFromUrl(){ var m = location.search.match(/[?&]token=([^&]+)/); return m ? decodeURIComponent(m[1]) : ""; }
   var TOKEN = getTokFromUrl();
   try {
@@ -143,7 +143,7 @@
   </div>
 
   <!-- Bežné Safari / standalone bez tokenu: landing page -->
-  <img class="ic" src="apple-touch-icon.png?v=1" alt="U12 Tréner">
+  <img class="ic" src="apple-touch-icon.png?v=2" alt="U12 Tréner">
   <h1>U12 — Tréner</h1>
   <p class="sub">Správa nominácií · FC Tatran Prešov</p>
 
