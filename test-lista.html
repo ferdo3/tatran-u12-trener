@@ -42,11 +42,12 @@
   /* [PoC iframe-embed] Standalone shell — top-level zostáva github.io (zachová
      standalone bez Safari chrome), trénerská appka sa renderuje vo fullscreen iframe
      (token cez iframe.src). Safe-area padding → obsah nelezie pod notch/home indicator. */
-  #appwrap{position:fixed;inset:0;z-index:1000;display:none;background:#1F8B3F;overflow:hidden;
+  #appwrap{position:fixed;inset:0;z-index:1000;display:none;background:#11431F;overflow:hidden;
     padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
     padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
   /* [2026-06-11] spodná safe-area (pod home-indicatorom) = ZELENÁ (#1F8B3F, ladí so zeleným topbarom). height = safe-area + 16px → strip vystúpi cez spodný okraj iframe (::after sa maľuje nad iframe) a zakryje biele odsadenie tabbara (tab-btn justify-center ~14.5px + padding 18px) → zelený dosiahne spodok labelu (uppercase = ~2px prázdneho priestoru pod glyfmi v box-e, využité). +16px = PRAKTICKÉ MAXIMUM bez orezania textu labelov (nad to by si vyžadovalo prestavbu #tabbar v GAS — posun labelov hore / nižší tabbar). Fero preferencia (iterácia 8→14→16px). */
   #appwrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#fff;pointer-events:none}
+  /* TEST S1b: iOS 26 farbí lištu podľa pozadia pevného prvku hore (#appwrap), nie podľa theme-color (odhad z testu 13.12.: lišta bola #1F8B3F aj pri theme-color #11431F) → počas splashu tmavé, po načítaní zelené. */
   /* TEST D1: spodný pás = biela ako #tabbar → menu vizuálne siaha po spodok displeja. */
   /* width/height/transform nastavuje JS (fit) — iframe renderuje na DW px a škáluje
      sa na displej, čím replikuje pôvodné GAS prostredie (html.m kalibrácia). */
@@ -129,7 +130,7 @@
       if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
       window.addEventListener("resize", fit);
       window.addEventListener("orientationchange", function(){ setTimeout(fit, 250); });
-      frame.addEventListener("load", function(){ setThemeColor("#1F8B3F"); if (splash) splash.className = "hide"; if (window.__spi) clearInterval(window.__spi); fit(); });
+      frame.addEventListener("load", function(){ setThemeColor("#1F8B3F"); wrap.style.background = "#1F8B3F"; if (splash) splash.className = "hide"; if (window.__spi) clearInterval(window.__spi); fit(); });
       // [v22.146] cache-bust trener app (client) → vždy čerstvá verzia po deployi
       frame.src = TARGET + "&_cb=" + Date.now();
     });
