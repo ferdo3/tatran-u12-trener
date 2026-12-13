@@ -11,7 +11,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Tréner U12">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- [2026-12-13 S2] Nepriehľadná lišta: pri black-translucent kreslil iOS cez vrch stránky svetlý rozmazaný pás (zasahoval do hlavičky).
+     Pri default iOS farbí lištu podľa pozadia #appwrap (#1F8B3F) pri spustení; zmenu za chodu nezachytí (test 13.12.). -->
 <meta name="theme-color" content="#1F8B3F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +55,7 @@
     align-items:center;justify-content:center;color:#fff;font-family:'Sora',-apple-system,sans-serif;
     transition:opacity .3s;pointer-events:none;
     background:
+      linear-gradient(180deg,#1F8B3F 0,rgba(31,139,63,0) 22%),
       radial-gradient(110% 75% at 16% 3%, rgba(0,0,0,.24), rgba(0,0,0,0) 44%),
       radial-gradient(110% 75% at 84% 99%, rgba(0,0,0,.22), rgba(0,0,0,0) 44%),
       radial-gradient(120% 90% at 50% 48%, rgba(255,255,255,.06), rgba(255,255,255,0) 55%),
